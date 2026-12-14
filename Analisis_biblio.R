@@ -2,16 +2,13 @@
 ##Analisis bibliometrico
 
 library(bibliometrix)
-install.packages("readr")
 library(readr)
 
-file <- file.choose()
-typeof(file)
+file <- "data/scopus.bib"
 M <- convert2df(file, dbsource = "scopus", format = "bibtex")
 M
 
 results <- biblioAnalysis(M, sep = ",")
-typeof(results)
 
 S <- summary(object = "results", k = 15, pause = FALSE)
 S
